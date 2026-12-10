@@ -1,0 +1,376 @@
+/* The signed-in dashboard, in the landing page's light palette: ink text, lavender lines, violet accent. */
+
+body:has(.dash) {
+  background: #f7f5fc;
+}
+
+.dash {
+  --bg: #f7f5fc;
+  --fg: #1b1535;
+  --muted: #6a6483;
+  --faint: #8d87a8;
+  --panel: #ffffff;
+  --panel-2: #faf9fe;
+  --line: #e7e2f3;
+  --line-2: #ddd6f0;
+  --brand: #7c5ce8;
+  --color-brand: #7c5ce8;
+  --color-brand-strong: #6a49d8;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', 'SF Mono', SFMono-Regular, ui-monospace, 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dash ::selection {
+  background: rgba(124, 92, 232, 0.2);
+}
+
+/* globals.css sets `a { color: inherit }` outside any layer, which beats every color utility on a
+   link. Inside the dashboard, links take their utility colors again. */
+.dash a {
+  color: revert-layer;
+}
+
+.dash .d-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(40, 25, 90, 0.04), 0 8px 24px -18px rgba(40, 25, 90, 0.18);
+}
+
+.dash .d-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash .d-btn,
+.dash .d-btn-ghost,
+.dash .d-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* The solid ink pill from the landing page. */
+.dash .d-btn {
+  color: #fff;
+  background: #1b1535;
+}
+
+.dash .d-btn:hover:not(:disabled) {
+  background: #33295c;
+}
+
+/* The frosted pill from the landing page. */
+.dash .d-btn-ghost {
+  color: #1b1535;
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(70, 50, 150, 0.2);
+}
+
+.dash .d-btn-ghost:hover:not(:disabled) {
+  background: #fff;
+  border-color: rgba(70, 50, 150, 0.35);
+}
+
+.dash .d-btn-danger {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.dash .d-btn-danger:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.dash .d-btn:disabled,
+.dash .d-btn-ghost:disabled,
+.dash .d-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dash .d-input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  color: var(--fg);
+  font-size: 13px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.dash .d-input::placeholder {
+  color: #a8a2c0;
+}
+
+.dash .d-input:focus {
+  outline: none;
+  border-color: rgba(124, 92, 232, 0.6);
+  box-shadow: 0 0 0 3px rgba(124, 92, 232, 0.15);
+}
+
+.dash .d-input[aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.dash .d-code {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #2a2347;
+}
+
+.dash .d-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.dash .d-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.dash .d-table td {
+  padding: 0.8rem 1.25rem;
+  border-bottom: 1px solid #f0ecf8;
+  vertical-align: middle;
+}
+
+.dash .d-table tbody tr {
+  position: relative;
+  transition: background 0.12s;
+}
+
+.dash .d-table tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.dash .d-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dash .d-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A link that makes its whole table row clickable. */
+.dash .row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.dash .d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border: 1px solid;
+  border-radius: 9999px;
+  padding: 0.16rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dash .d-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.dash .t-green { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+.dash .t-blue { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+.dash .t-yellow { color: #a16207; background: #fefce8; border-color: #fde68a; }
+.dash .t-amber { color: #c2410c; background: #fff7ed; border-color: #fed7aa; }
+.dash .t-red { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+.dash .t-violet { color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+.dash .t-gray { color: #5b5575; background: #f7f5fc; border-color: #e7e2f3; }
+
+.dash .dot-green { background: #16a34a; }
+.dash .dot-blue { background: #2563eb; }
+.dash .dot-yellow { background: #ca8a04; }
+.dash .dot-amber { background: #ea580c; }
+.dash .dot-red { background: #dc2626; }
+.dash .dot-violet { background: #7c3aed; }
+.dash .dot-gray { background: #a8a2c0; }
+
+.dash .d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.36rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #4e4868;
+  text-decoration: none;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.dash .d-chip:hover {
+  border-color: #cfc7e8;
+  color: var(--fg);
+}
+
+.dash .d-chip[aria-current='true'] {
+  background: #1b1535;
+  border-color: #1b1535;
+  color: #fff;
+}
+
+.dash .d-chip .count {
+  color: #8d87a8;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash .d-chip[aria-current='true'] .count {
+  color: #c9c1e3;
+}
+
+.dash .d-switch {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #e1dbf0;
+  transition: background 0.15s;
+}
+
+.dash .d-switch > span {
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 25, 90, 0.2);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.dash .d-switch.is-on {
+  background: var(--brand);
+}
+
+.dash .d-switch.is-on > span {
+  transform: translateX(13px);
+}
+
+.dash .d-pulse {
+  animation: d-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes d-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dash .d-glow {
+  box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.2);
+}
+
+.dash .d-drawer {
+  animation: d-slide 0.2s ease-out;
+}
+
+@keyframes d-slide {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.dash .d-fade {
+  animation: d-fade 0.2s ease-out;
+}
+
+@keyframes d-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shared site classes inside the dashboard. */
+.dash .link {
+  color: var(--color-brand-strong);
+  text-decoration-color: rgba(124, 92, 232, 0.35);
+}
+
+.dash .link:hover {
+  color: #4c2fb8;
+}
+
+.dash .btn-success,
+.dash .btn-danger {
+  border-radius: 9999px;
+  font-size: 13px;
+}
+
+.dash .scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d3ea transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash .d-pulse,
+  .dash .d-drawer,
+  .dash .d-fade {
+    animation: none;
+  }
+}
