@@ -1,0 +1,19 @@
+{
+  "name": "@axion402/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#axion-db": "./src/db-node.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "dependencies": {
+    "@axion402/core": "*",
+    "@libsql/client": "^0.18.0",
+    "viem": "^2.58.10",
+    "zod": "^4.6.7"
+  }
+}
