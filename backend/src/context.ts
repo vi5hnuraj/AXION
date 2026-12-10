@@ -13,7 +13,7 @@ import { EnsHoldWriter } from './hold';
 import { createVoucherProvider } from './vouchers';
 import type { VoucherProvider } from './vouchers/types';
 import { WebhookDispatcher } from './webhooks';
-import { hardhat, sepolia } from 'viem/chains';
+import { hardhat } from 'viem/chains';
 import { shareContext } from '#axion-db';
 
 export interface AppContext {

@@ -220,8 +220,8 @@ npm run invoice -- --agent 0xAgent --amount 0.75 --id inv-001 --minutes 30
 ## Tests
 
 ```bash
-npm run test:evm     # 29 Hardhat tests: escrow rules, caps, revoke, refunds
-npm test             # 118 unit tests: orders, policy, money, signing, HTTP
+npm run test:evm     # 16 Hardhat tests: escrow rules, caps, revoke, refunds
+npm test             # unit tests: orders, policy, money, signing, HTTP, SDK
 npm run typecheck
 ```
 

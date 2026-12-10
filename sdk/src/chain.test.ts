@@ -11,7 +11,7 @@ const RECEIPT = { status: 'success', blockNumber: 102n } as TransactionReceipt;
 function setup() {
   const payer = new Payer({
     account: privateKeyToAccount('0x0000000000000000000000000000000000000000000000000000000000000001'),
-    chainId: 11155111,
+    chainId: 44005,
     escrow: ESCROW,
   });
   const head = vi.spyOn(payer.pub, 'getBlockNumber').mockResolvedValue(101n);

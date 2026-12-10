@@ -1,27 +1,26 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { agentSetupMessage, formatUsdcUnits } from '@axion402/core';
-import { formatEther, isAddressEqual, type Hex } from 'viem';
+import { formatEther, type Hex } from 'viem';
 import { buy, explain, openAgent, summarize } from './agent';
-import { Payer } from './chain';
 import { checkout } from './checkout';
 import { axionHome, readConfig, writeConfig } from './config';
-import { ensClient, resolveAgent, resolveService } from './ens';
 import { startMcp } from './mcp';
 import { createWallet, hasWallet, loadWallet } from './wallet';
 
-const HELP = `axion: buy single-use cards for an AI agent, within limits its owner sets in ENS
+const HELP = `axion: buy single-use test cards for an AI agent, within limits its owner sets in the dashboard
 
   axion onboard --claim <code> --url <dashboard>
                                       set up from the dashboard: creates the wallet if
                                       needed and links it to the agent you created there
   axion init                          create the agent wallet
-  axion link <agent.eth> [options]    use this ENS name; checks it points at the wallet,
+  axion link <agent name> --api <url> [options]
+                                      use this agent name with the service at <url>;
                                       approves the escrow for tUSD8 once
-      --service <name.eth>            service ENS name (default axion402.eth)
-      --api <url> --escrow <0x…>      skip the service lookup (local development)
+      --escrow <0x…>                  override the escrow the service reports (local development)
+      --service <name>                override the signing name (the service reports its own)
       --rpc <url> --chain-id <id>
-  axion balance                       ETH, tUSD8 and today's budget
+  axion balance                       tQDAY, tUSD8 and today's budget
   axion buy <usd> --merchant <host> [--sku s] [--note n] [--webhook url] [--voucher]
                                       --voucher buys a gift card or prepaid Visa reward
                                       --webhook gets a signed POST when the order is final
@@ -85,10 +84,9 @@ async function main(argv: string[]): Promise<void> {
       out(`Linked to ${body.agent}.
 Agent wallet: ${account.address}
 
-The dashboard now shows this wallet. Your operator still needs to:
-  1. save ${body.agent}'s rules in ENS (address ${account.address}, card cap $${body.card_cap_usd ?? '?'}, daily cap $${body.daily_cap_usd ?? '?'}),
-  2. send this wallet tUSD8 and a little tQDAY for gas.
-Then buy with: axion buy <usd> --merchant <host>`);
+The dashboard now shows this wallet, with a card cap of $${body.card_cap_usd ?? '?'} and a daily cap of $${body.daily_cap_usd ?? '?'}.
+Next, send this wallet tUSD8 and a little tQDAY for gas, then buy with:
+  axion buy <usd> --merchant <host>`);
       return;
     }
 
@@ -101,17 +99,16 @@ Then buy with: axion buy <usd> --merchant <host>`);
       out(`Agent wallet: ${account.address}
 
 Next:
-  1. In the ENS app, set the address record of your agent's name (e.g. shopper.<you>.eth) to this address,
-     and its text records axion.status=active, axion.card-cap, axion.daily-cap.
-  2. Send this address a little Aevum ETH (for gas and swaps).
-  3. Run: axion link shopper.<you>.eth`);
+  1. In the dashboard, create the agent, set its caps and copy its setup code.
+  2. Send this address tUSD8 and a little tQDAY (for gas) from the Aevum faucet.
+  3. Run: axion onboard --claim <code> --url <dashboard url>`);
       return;
     }
 
     case 'link': {
       const name = args[0];
-      if (!name) throw new Error('Usage: axion link <agent.eth>');
-      const cfg = writeConfig(home, {
+      if (!name) throw new Error('Usage: axion link <agent name> --api <url>');
+      writeConfig(home, {
         agent: name,
         ...(values.service ? { service: values.service } : {}),
         ...(values.api ? { api_url: values.api } : {}),
@@ -119,32 +116,16 @@ Next:
         ...(values.rpc ? { rpc_url: values.rpc } : {}),
         ...(values['chain-id'] ? { chain_id: Number(values['chain-id']) } : {}),
       });
-      const account = loadWallet(home);
-      let escrow = cfg.escrow as Hex | undefined;
-      if (cfg.chain_id === 11155111) {
-        const ens = ensClient(cfg.rpc_url);
-        const points = await resolveAgent(ens, name);
-        if (!points) throw new Error(`${name} has no address record yet. Set it to ${account.address} in the ENS app.`);
-        if (!isAddressEqual(points, account.address)) {
-          throw new Error(`${name} points at ${points}, not this wallet (${account.address}).`);
-        }
-        log(`${name} points at this wallet`);
-        if (!escrow || !cfg.api_url) {
-          const svc = await resolveService(ens, cfg.service);
-          escrow ??= svc.escrow;
-          log(`${cfg.service}: api ${svc.api}, escrow ${svc.escrow}`);
-        }
-      }
-      if (!escrow) throw new Error('No escrow address: pass --escrow or set axion.escrow on the service name');
-      const payer = new Payer({ account, chainId: cfg.chain_id, rpcUrl: cfg.rpc_url, escrow });
-      if ((await payer.allowance()) > 0n) {
+      // Aevum has no ENS: the service reports its own signing name, chain and escrow at /v1/health.
+      const a = await openAgent();
+      if ((await a.payer.allowance()) > 0n) {
         log('escrow already approved for tUSD8');
-      } else if ((await payer.ethBalance()) === 0n) {
-        log('no ETH for gas yet; the escrow approval will happen on the first purchase');
+      } else if ((await a.payer.ethBalance()) === 0n) {
+        log('no tQDAY for gas yet; the escrow approval will happen on the first purchase');
       } else {
-        log(`approving escrow for tUSD8: ${await payer.approveEscrow()}`);
+        log(`approving escrow for tUSD8: ${await a.payer.approveEscrow()}`);
       }
-      out({ agent: name, wallet: account.address, service: cfg.service, escrow });
+      out({ agent: name, wallet: a.account.address, service: a.client.service, escrow: a.escrow });
       return;
     }
 

@@ -18,7 +18,6 @@ const RULES: Array<[string, string]> = [
 
 export default async function AgentsPage() {
   const d = await getDeployment();
-  const service = d.service ?? '<service>.eth';
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -50,15 +49,15 @@ export default async function AgentsPage() {
           <li>
             Create the agent in the dashboard, name it, and set its per-order cap and daily cap. The dashboard shows a
             one-time setup code. The agent signs that code with its wallet, which links the wallet to the row:
-            <pre className="panel mt-2 overflow-x-auto p-3"><code>npm run axion -- link shopper.aevumpay.eth --service {service}</code></pre>
+            <pre className="panel mt-2 overflow-x-auto p-3"><code>npm run axion -- onboard --claim &lt;setup code&gt; --url &lt;this site&gt;</code></pre>
           </li>
           <li>
-            Fund the wallet with tUSD8, then enroll the same caps on-chain:
+            Fund the wallet with tUSD8 and a little tQDAY for gas, then enroll the same caps on-chain:
             <pre className="panel mt-2 overflow-x-auto p-3"><code>npm run deploy:aevum</code></pre>
           </li>
           <li>
-            Point the agent at its name and at this service:
-            <pre className="panel mt-2 overflow-x-auto p-3"><code>npm run axion -- link shopper.alice.eth --service {service}</code></pre>
+            Check the wallet and the budget, then buy a mock card:
+            <pre className="panel mt-2 overflow-x-auto p-3"><code>npm run axion -- balance{'\n'}npm run axion -- buy 2.00 --merchant shop.test</code></pre>
           </li>
         </ol>
       </section>

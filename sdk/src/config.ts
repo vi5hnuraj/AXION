@@ -1,22 +1,24 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync, chmodSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { AEVUM_CHAIN_ID } from '@axion402/core';
 import { z } from 'zod';
 
 const hexAddress = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
 
 /** Settings kept in <home>/config.json. Everything except `agent` and `service` is optional. */
 export const AgentConfig = z.object({
-  /** The agent's ENS name, e.g. shopper.alice.eth. */
+  /** The agent's name, e.g. shopper.alice.aevumpay.eth. It is the name set up in the dashboard. */
   agent: z.string().optional(),
-  /** The service's ENS name. Its axion.api and axion.escrow records say where to send requests and money. */
-  service: z.string().default('axion402.eth'),
-  /** Overrides axion.api, for local development. */
+  /** The service name that goes into every signed request. The server's /v1/health reports the real one. */
+  service: z.string().default('aevumpay.eth'),
+  /** Where the service API lives. `axion onboard` sets it; /v1/health then supplies escrow and chain. */
   api_url: z.string().url().optional(),
-  /** Overrides axion.escrow, for local development. */
+  /** Overrides the escrow the service reports, for local development. */
   escrow: hexAddress.optional(),
   rpc_url: z.string().url().optional(),
-  chain_id: z.number().int().default(11155111),
+  /** Overrides the chain the service reports. Defaults to QDay Aevum Testnet. */
+  chain_id: z.number().int().default(AEVUM_CHAIN_ID),
   /** Most ETH (in wei, decimal string) one swap may spend. */
   max_swap_wei: z.string().regex(/^\d+$/).default('20000000000000000'),
 });

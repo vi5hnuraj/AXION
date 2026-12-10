@@ -1,3 +1,4 @@
+import { AEVUM_CHAIN_ID } from '@axion402/core';
 import { redirect } from 'next/navigation';
 import LogoutButton from '@/app/components/LogoutButton';
 import { Badge, Card, PageHeader, Row } from '@/app/components/dashboard/ui';
@@ -40,7 +41,7 @@ export default async function SettingsPage() {
         <Card title="Network">
           <div className="divide-y divide-[#e7e2f3]">
             <Row label="Chain">
-              {d.chainId === 11155111 ? 'Aevum' : d.chainId ? `chain ${d.chainId}` : 'not configured'}
+              {d.chainId === AEVUM_CHAIN_ID ? 'Aevum' : d.chainId ? `chain ${d.chainId}` : 'not configured'}
               {d.chainId ? <span className="text-[#7d7797]"> · {d.chainId}</span> : null}
             </Row>
             <Row label="Service name" hint="The agent name agents read the API and escrow from.">

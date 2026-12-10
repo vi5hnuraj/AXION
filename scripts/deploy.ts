@@ -91,7 +91,7 @@ async function main() {
   }
 
   console.log('\nAdd to your .env.local and the web app:');
-  console.log(`AEVUM_PAY_ADDRESS=${receipt.contractAddress}`);
+  console.log(`ESCROW_ADDRESS=${receipt.contractAddress}`);
 }
 
 main().catch((err) => {

@@ -22,9 +22,9 @@ const { values } = parseArgs({
 });
 
 const key = (process.env.OPERATOR_PRIVATE_KEY ?? process.env.DEPLOYER_PRIVATE_KEY) as Hex | undefined;
-const contract = (values.contract ?? process.env.AEVUM_PAY_ADDRESS) as Address | undefined;
+const contract = (values.contract ?? process.env.ESCROW_ADDRESS ?? process.env.AEVUM_PAY_ADDRESS) as Address | undefined;
 if (!key) throw new Error('Set OPERATOR_PRIVATE_KEY or DEPLOYER_PRIVATE_KEY');
-if (!contract) throw new Error('Set AEVUM_PAY_ADDRESS or pass --contract');
+if (!contract) throw new Error('Set ESCROW_ADDRESS or pass --contract');
 if (!values.agent) throw new Error('Pass --agent 0x...');
 if (!values.id) throw new Error('Pass --id <readable id>');
 

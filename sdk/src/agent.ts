@@ -5,7 +5,6 @@ import { Payer } from './chain';
 import { purchase, type PurchaseInput } from './purchase';
 import { AxionClient } from './client';
 import { axionHome, readConfig, type AgentConfig } from './config';
-import { ensClient, resolveService } from './ens';
 import { PurchaseStore } from './store';
 import { swapForUsdc, UNISWAP_ROUTERS } from './swap';
 import { loadWallet } from './wallet';
@@ -21,23 +20,51 @@ export interface Agent {
   apiUrl: string;
 }
 
-/** Loads the wallet and settings, finds the service through ENS, and builds the client and payer. */
+/** What a service says about itself at /v1/health. Only the fields the agent needs. */
+interface ServiceHealth {
+  service?: string;
+  chain_id?: number | null;
+  escrow?: string | null;
+}
+
+/** Null when the service cannot be reached or answers with something else. */
+export async function readServiceHealth(apiUrl: string, f: typeof fetch = globalThis.fetch.bind(globalThis)): Promise<ServiceHealth | null> {
+  try {
+    const res = await f(`${apiUrl.replace(/\/+$/, '')}/v1/health`, { headers: { accept: 'application/json' } });
+    return res.ok ? ((await res.json()) as ServiceHealth) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Loads the wallet and settings and builds the client and payer. Aevum has no ENS to look a service
+ * up in, so the service reports its own signing name, chain and escrow at /v1/health.
+ */
 export async function openAgent(opts: { home?: string; fetch?: typeof fetch } = {}): Promise<Agent> {
   const home = axionHome(opts.home);
   const config = readConfig(home);
-  if (!config.agent) throw new Error('No agent name. Run `axion link <name.eth>` first.');
+  const setup = 'Run `axion onboard --claim <code> --url <dashboard url>` first.';
+  if (!config.agent) throw new Error(`No agent name. ${setup}`);
+  if (!config.api_url) throw new Error(`No API URL. ${setup}`);
   const account = loadWallet(home);
+  const apiUrl = config.api_url;
 
-  let apiUrl = config.api_url;
-  let escrow = config.escrow as Address | undefined;
-  if (!apiUrl || !escrow) {
-    const found = await resolveService(ensClient(config.rpc_url), config.service);
-    apiUrl ??= found.api;
-    escrow ??= found.escrow;
+  const health = await readServiceHealth(apiUrl, opts.fetch);
+  const escrow = (config.escrow ?? health?.escrow ?? undefined) as Address | undefined;
+  if (!escrow) {
+    throw new Error(
+      health
+        ? `${apiUrl} reports no escrow. The service needs ESCROW_ADDRESS and OPERATOR_PRIVATE_KEY, or set "escrow" in config.json.`
+        : `Could not reach ${apiUrl}/v1/health. Check the URL, or set "escrow" in config.json.`,
+    );
   }
+  // The signed message must carry the name the server checks against, so the server's wins.
+  const service = health?.service ?? config.service;
+  const chainId = health?.chain_id ?? config.chain_id;
 
-  const client = new AxionClient({ baseUrl: apiUrl, service: config.service, agent: config.agent, account, fetch: opts.fetch });
-  const payer = new Payer({ account, chainId: config.chain_id, rpcUrl: config.rpc_url, escrow });
+  const client = new AxionClient({ baseUrl: apiUrl, service, agent: config.agent, account, fetch: opts.fetch });
+  const payer = new Payer({ account, chainId, rpcUrl: config.rpc_url, escrow });
   return { home, config, account, client, payer, store: new PurchaseStore(home), escrow, apiUrl };
 }
 

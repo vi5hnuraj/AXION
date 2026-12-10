@@ -1,4 +1,4 @@
-import { ESCROW_STATE, escrowAbi, type EscrowState, type PaymentInstructions } from '@axion402/core';
+import { AEVUM_CHAIN, AEVUM_CHAIN_ID, ESCROW_STATE, escrowAbi, type EscrowState, type PaymentInstructions } from '@axion402/core';
 import {
   createPublicClient,
   createWalletClient,
@@ -14,10 +14,10 @@ import {
   type WalletClient,
 } from 'viem';
 import type { PrivateKeyAccount } from 'viem/accounts';
-import { hardhat, sepolia } from 'viem/chains';
+import { hardhat } from 'viem/chains';
 
 export function chainFor(chainId: number, rpcUrl?: string): Chain {
-  if (chainId === sepolia.id) return sepolia;
+  if (chainId === AEVUM_CHAIN_ID) return AEVUM_CHAIN;
   if (chainId === hardhat.id) return hardhat;
   return defineChain({
     id: chainId,
@@ -31,7 +31,7 @@ export interface PayerOptions {
   account: PrivateKeyAccount;
   chainId: number;
   rpcUrl?: string;
-  /** The escrow the agent trusts, from the service's axion.escrow ENS record. */
+  /** The escrow the agent trusts: the service's /v1/health, or the `escrow` setting. */
   escrow: Address;
 }
 
