@@ -26,7 +26,7 @@
   "d1_databases": [{
     "binding": "AXION_DB",
     "database_name": "axion402-aevum",
-    "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    "database_id": "5b744c2b-a6d2-452b-a05e-ffc1725c6105"
   }],
   "assets": {
     "directory": "dist/client",
