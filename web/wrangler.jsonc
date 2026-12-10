@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "axion402",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./cloudflare/worker.ts",
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  // Secrets (never in this file): DATABASE_URL, DATABASE_AUTH_TOKEN, OPERATOR_PRIVATE_KEY,
+  // AGENT_APPROVER, VOUCHER_TOKEN_SECRET, WEBHOOK_SECRET, CRON_SECRET.
+  // Set them with: npx wrangler secret put <NAME>
+  "vars": {
+    "CHAIN_ID": "44005",
+    "CONFIRMATIONS": "1",
+    "ISSUER": "test",
+    "VOUCHER_PROVIDER": "token",
+    "SERVICE_ENS_NAME": "aevumpay.eth",
+    "DEMO_AGENT_NAME": "shopper4.aevumpay.eth",
+    "AGENT_REGISTRY": "db",
+    "ESCROW_ADDRESS": "0xE6e59423B61dEF6a76eB17838B28B0016298d94A",
+    "USDC_ADDRESS": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "AGENT_ORDERS_PER_MINUTE": "6"
+  },
+  // SQLite on Cloudflare. Create it once with: npx wrangler d1 create axion402-aevum
+  // then paste the database_id below. The worker reaches it through the AXION_DB binding.
+  "d1_databases": [{
+    "binding": "AXION_DB",
+    "database_name": "axion402-aevum",
+    "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+  }],
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/*/_next/static/*"
+    ]
+  }
+}
