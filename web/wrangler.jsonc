@@ -19,7 +19,8 @@
     "AGENT_REGISTRY": "db",
     "ESCROW_ADDRESS": "0xE6e59423B61dEF6a76eB17838B28B0016298d94A",
     "USDC_ADDRESS": "0x456569838f1d43009A91ebA4263147Afd7233483",
-    "AGENT_ORDERS_PER_MINUTE": "6"
+    "AGENT_ORDERS_PER_MINUTE": "6",
+    "PUBLIC_BASE_URL": "https://axion402.axion402-web.workers.dev"
   },
   // SQLite on Cloudflare. Create it once with: npx wrangler d1 create axion402-aevum
   // then paste the database_id below. The worker reaches it through the AXION_DB binding.
