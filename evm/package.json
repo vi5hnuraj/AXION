@@ -1,0 +1,16 @@
+{
+  "name": "@axion402/evm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@openzeppelin/contracts": "5.0.2",
+    "hardhat": "^3.24.0",
+    "viem": "^2.58.10"
+  }
+}
