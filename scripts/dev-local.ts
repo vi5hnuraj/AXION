@@ -64,7 +64,9 @@ async function startNode(): Promise<void> {
     console.log(`chain: reusing the node already on ${RPC}`);
     return;
   }
-  children.push(spawn('npx', ['hardhat', 'node', '--hostname', '127.0.0.1', '--port', '8545'], { cwd: 'evm', stdio: 'ignore' }));
+  children.push(
+    spawn('npx', ['hardhat', 'node', '--hostname', '127.0.0.1', '--port', '8545'], { cwd: 'evm', stdio: 'ignore', shell: process.platform === 'win32' }),
+  );
   for (let i = 0; i < 120; i++) {
     if (await rpcUp()) return;
     await new Promise((r) => setTimeout(r, 500));
@@ -142,7 +144,7 @@ async function startWeb(escrow: Hex, usdc: Hex): Promise<void> {
     ENS_FIXTURE_AGENT_ADDRESS: privateKeyToAccount(KEYS.agent).address,
   };
   children.push(
-    spawn('npx', ['next', 'dev', '--hostname', '127.0.0.1', '--port', String(PORT)], { cwd: 'web', stdio: 'inherit', env }),
+    spawn('npx', ['next', 'dev', '--hostname', '127.0.0.1', '--port', String(PORT)], { cwd: 'web', stdio: 'inherit', env, shell: process.platform === 'win32' }),
   );
   for (let i = 0; i < 90; i++) {
     try {
