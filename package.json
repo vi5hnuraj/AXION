@@ -1,0 +1,29 @@
+{
+  "name": "axion402",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Capped, refundable tUSD8 payments for AI agents on QDay Aevum.",
+  "workspaces": ["core", "evm", "backend", "sdk", "web"],
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "typecheck": "tsc -p core && tsc -p backend && tsc -p sdk && tsc -p scripts && npm run typecheck -w web",
+    "test": "vitest run",
+    "test:evm": "npm run test -w evm",
+    "check": "npm run typecheck && npm run test && npm run test:evm",
+    "dev": "npm run dev -w web",
+    "dev:local": "tsx scripts/dev-local.ts",
+    "build": "npm run build -w evm && npm run build -w web",
+    "axion": "tsx sdk/src/cli.ts",
+    "deploy:aevum": "npm run build -w evm && tsx --env-file-if-exists=.env.local scripts/deploy.ts",
+    "invoice": "tsx --env-file-if-exists=.env.local scripts/invoice.ts",
+    "proof:safety": "tsx --env-file-if-exists=.env.local scripts/safety-proofs.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "viem": "^2.58.10"
+  }
+}

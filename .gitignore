@@ -1,0 +1,57 @@
+# Environment files
+.env
+.env.local
+.env.*
+!.env.example
+**/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+.build/
+.next/
+
+# Database files
+web/.data/
+.wrangler/
+**/.wrangler/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.sqlite-shm
+*.sqlite-wal
+
+# EVM build outputs
+evm/out/
+evm/cache/
+evm/broadcast/
+evm/artifacts/
+evm/types/
+evm/ignition/deployments/chain-31337/
+evm/ignition/deployments/chain-11155111/
+evm/ignition/parameters.sepolia.json
+
+# TypeScript and Next.js generated files
+*.tsbuildinfo
+web/next-env.d.ts
+.vercel/
+
+# Logs and secrets
+*.log
+scripts/dev/.dev-secrets.env
+*.env
+
+# Debug artifacts
+/tmp/stage2-debug-*.png
+*.png
+
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Claude local state
+.claude/
