@@ -1,0 +1,13 @@
+{
+  "name": "@axion402/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "^2.58.10",
+    "zod": "^4.6.7"
+  }
+}
