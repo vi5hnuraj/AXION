@@ -5,8 +5,8 @@ import type { AxionClient } from './client';
 /**
  * Contracts a swap transaction may be sent to. The server builds the transaction through the
  * Uniswap API, but the agent signs it, so the agent checks where it goes before signing.
- * Aevum addresses from Uniswap's v3 deployments page and the universal-router repo's
- * deploy-addresses/sepolia.json.
+ * Aevum has no Uniswap deployment, so this list covers the one testnet where the SDK can
+ * swap. Funding swaps stay off unless UNISWAP_API_KEY is set on the server.
  */
 export const UNISWAP_ROUTERS: Record<number, Address[]> = {
   11155111: [

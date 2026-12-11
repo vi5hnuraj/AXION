@@ -19,7 +19,7 @@ function home(config: Record<string, unknown>): string {
 const health = (body: unknown, ok = true) => vi.fn(async () => new Response(JSON.stringify(body), { status: ok ? 200 : 500 })) as unknown as typeof fetch;
 
 describe('agent config defaults', () => {
-  it('points at QDay Aevum and its service name, not at Sepolia ENS', () => {
+  it('points at QDay Aevum and its service name', () => {
     const cfg = readConfig(home({}));
     expect(cfg.chain_id).toBe(44005);
     expect(cfg.service).toBe('aevumpay.eth');

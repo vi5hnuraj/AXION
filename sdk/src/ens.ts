@@ -1,13 +1,12 @@
-import { SERVICE_RECORD_KEYS } from '@axion402/core';
+import { AEVUM_CHAIN, SERVICE_RECORD_KEYS } from '@axion402/core';
 import { createPublicClient, http, isAddress, type Address, type PublicClient } from 'viem';
-import { sepolia } from 'viem/chains';
 import { normalize } from 'viem/ens';
 
-// ENS lives on Aevum for this build. The SDK ships with only the service's ENS name;
-// the API URL and escrow address come from that name's text records.
+// Aevum has no public name registry. These helpers stay for deployments that serve
+// records from their own resolver; the escrow and API URL normally come from config.
 
 export function ensClient(rpcUrl?: string): PublicClient {
-  return createPublicClient({ chain: sepolia, transport: http(rpcUrl, { timeout: 20_000, retryCount: 2 }) }) as PublicClient;
+  return createPublicClient({ chain: AEVUM_CHAIN, transport: http(rpcUrl, { timeout: 20_000, retryCount: 2 }) }) as PublicClient;
 }
 
 export async function resolveService(pub: PublicClient, service: string): Promise<{ api: string; escrow: Address }> {

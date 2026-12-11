@@ -9,7 +9,6 @@ import { createIssuer } from './issuer';
 import type { Issuer } from './issuer/types';
 import { OrderService, type HoldWriter } from './orders';
 import { UniswapClient } from './uniswap';
-import { EnsHoldWriter } from './hold';
 import { createVoucherProvider } from './vouchers';
 import type { VoucherProvider } from './vouchers/types';
 import { WebhookDispatcher } from './webhooks';
@@ -68,8 +67,7 @@ export async function buildContext(cfg: Config, over: ContextOverrides = {}): Pr
         : null;
   const issuer = over.issuer ?? createIssuer(cfg, db);
   const vouchers = over.vouchers ?? createVoucherProvider(cfg);
-  // The ENSv2 hold role only exists on Ethereum Aevum, so it is off on Aevum.
-  // Freezing an agent means AevumPay.revokeAgent, which stops payments on-chain.
+  // Freezing an agent is AevumPay.revokeAgent, which stops payments on-chain.
   const holdWriter: HoldWriter | null = over.holdWriter ?? null;
   const webhooks =
     over.webhooks !== undefined

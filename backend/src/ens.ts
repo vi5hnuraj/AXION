@@ -1,7 +1,6 @@
-import { AxionError, RECORD_KEYS, parentName, type RawRecords, type RecordField } from '@axion402/core';
+import { AEVUM_CHAIN, AxionError, RECORD_KEYS, parentName, type RawRecords, type RecordField } from '@axion402/core';
 import { createPublicClient, http, type Address, type PublicClient } from 'viem';
 import { normalize } from 'viem/ens';
-import { sepolia } from 'viem/chains';
 
 export interface AgentSnapshot {
   /** Normalised agent name. */
@@ -40,7 +39,7 @@ export class ViemEnsReader implements EnsReader {
 
   constructor(rpcUrl: string | undefined) {
     this.client = createPublicClient({
-      chain: sepolia,
+      chain: AEVUM_CHAIN,
       transport: http(rpcUrl, { timeout: 15_000, retryCount: 1 }),
       batch: { multicall: true },
     }) as PublicClient;

@@ -1,13 +1,12 @@
-import { RECORD_KEYS } from '@axion402/core';
+import { AEVUM_CHAIN, RECORD_KEYS } from '@axion402/core';
 import { createPublicClient, createWalletClient, encodeFunctionData, http, namehash, parseAbi, stringToBytes, toHex, type Address, type Hex, type PublicClient } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { sepolia } from 'viem/chains';
 import { normalize } from 'viem/ens';
 import type { HoldWriter } from './orders';
 
-// The freeze role, possible only on ENSv2: the owner grants our service the right to set one
-// text record, axion.hold, on their resolver. The service can put an agent on hold after it
-// trips a rule, but cannot raise a cap or lift the owner's pause.
+// Optional text-record writer for a deployment that serves agent rules from its own
+// resolver. Aevum has no public registry, so the live build keeps agent rules in the
+// database and uses AevumPay.revokeAgent for the freeze.
 
 export const ENSV2_SET_TEXT_ABI = [
   {
@@ -73,8 +72,8 @@ export class EnsHoldWriter implements HoldWriter {
   constructor(private readonly o: EnsHoldWriterOptions) {
     const transport = http(o.rpcUrl, { timeout: 20_000, retryCount: 1 });
     this.account = privateKeyToAccount(o.privateKey);
-    this.pub = createPublicClient({ chain: sepolia, transport, cacheTime: 0 }) as PublicClient;
-    this.wallet = createWalletClient({ chain: sepolia, transport, account: this.account });
+    this.pub = createPublicClient({ chain: AEVUM_CHAIN, transport, cacheTime: 0 }) as PublicClient;
+    this.wallet = createWalletClient({ chain: AEVUM_CHAIN, transport, account: this.account });
   }
 
   get address() {
