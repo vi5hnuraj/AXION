@@ -6,7 +6,7 @@ card, or a voucher reward. The owner's limits are checked by the server and agai
 by the contract.
 
 - Repo: <https://github.com/vi5hnuraj/AXION>
-- Live app: <https://axion402.axion402-web.workers.dev>
+- Live app: <https://web-opal-eight-65.vercel.app>
 - Demo video: <https://youtu.be/XjxlOSDPKdA>
 - Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
 

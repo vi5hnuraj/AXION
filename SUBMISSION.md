@@ -14,7 +14,7 @@ reviewers can read this first, then follow the links.
 | Category | Payments and agent infrastructure |
 | Team | Vishnuraj D ([@vi5hnuraj](https://github.com/vi5hnuraj)), Aagneye Syam ([@aagneye](https://github.com/aagneye)) |
 | Repo | https://github.com/vi5hnuraj/AXION |
-| Live app | https://axion402.axion402-web.workers.dev |
+| Live app | https://web-opal-eight-65.vercel.app |
 | Demo video | https://youtu.be/XjxlOSDPKdA |
 | Contract | `0xE6e59423B61dEF6a76eB17838B28B0016298d94A` |
 | Explorer | https://explorer-test.qday.info |
@@ -77,4 +77,4 @@ The simulation is labelled on the site and in the API response (`test_mode`).
 - Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Demo walkthrough: [DEMO.md](DEMO.md)
 - Agent contract: [AGENTS.md](AGENTS.md)
-- AI-readable site summary: https://axion402.axion402-web.workers.dev/llms.txt
+- AI-readable site summary: https://web-opal-eight-65.vercel.app/llms.txt

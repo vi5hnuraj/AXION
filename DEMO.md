@@ -14,10 +14,10 @@ are small because the tUSD8 faucet gives 1 tUSD8 per claim.
 
 ## 1. The hosted app (about 40 seconds)
 
-1. Open <https://axion402.axion402-web.workers.dev>.
+1. Open <https://web-opal-eight-65.vercel.app>.
 2. Read the "This deployment" section. Chain, escrow and token come from the
    running server, not from a static page.
-3. Open <https://axion402.axion402-web.workers.dev/v1/health>. It shows the
+3. Open <https://web-opal-eight-65.vercel.app/v1/health>. It shows the
    service name, the issuer and the voucher provider.
 
 ## 2. Local, one command (about 40 seconds)

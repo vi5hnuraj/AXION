@@ -14,9 +14,9 @@ there are no API keys.
 
 - Repository: https://github.com/vi5hnuraj/AXION
 - Demo video: https://youtu.be/XjxlOSDPKdA
-- Live app: https://axion402.axion402-web.workers.dev
+- Live app: https://web-opal-eight-65.vercel.app
 - Agent guide: https://github.com/vi5hnuraj/AXION/blob/main/AGENTS.md
-- Agent skill file: https://axion402.axion402-web.workers.dev/skill.md
+- Agent skill file: https://web-opal-eight-65.vercel.app/skill.md
 - Architecture: https://github.com/vi5hnuraj/AXION/blob/main/ARCHITECTURE.md
 - Submission notes: https://github.com/vi5hnuraj/AXION/blob/main/SUBMISSION.md
 - Escrow contract: https://explorer-test.qday.info/address/0xE6e59423B61dEF6a76eB17838B28B0016298d94A

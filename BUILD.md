@@ -37,7 +37,7 @@ Aagneye Syam (@aagneye) — Windows setup, Cloudflare D1 deploy config, Aevum SD
 | --- | --- |
 | GitHub Repo | https://github.com/vi5hnuraj/AXION |
 | Video | https://youtu.be/XjxlOSDPKdA |
-| Website | https://axion402.axion402-web.workers.dev |
+| Website | https://web-opal-eight-65.vercel.app |
 | Other | Contract: https://explorer-test.qday.info/address/0xE6e59423B61dEF6a76eB17838B28B0016298d94A |
 
 ## Long description (paste in the editor)
@@ -114,7 +114,7 @@ holds. AXION puts the rules in the contract instead.
   reverted payment after a revoke and a reverted payment over the per-order cap.
 - Public repo with README, architecture notes, agent guide and tests.
 - Demo video: https://youtu.be/XjxlOSDPKdA
-- Hosted app: https://axion402.axion402-web.workers.dev
+- Hosted app: https://web-opal-eight-65.vercel.app
 
 ## What is real, and what is simulated
 

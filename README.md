@@ -3,7 +3,7 @@
 **Aevum Builder Challenge #1 submission · QDay Aevum Testnet · chain 44005**
 
 <p>
-<a href="https://axion402.axion402-web.workers.dev"><b>Live app</b></a> ·
+<a href="https://web-opal-eight-65.vercel.app"><b>Live app</b></a> ·
 <a href="https://youtu.be/XjxlOSDPKdA"><b>Demo video</b></a> ·
 <a href="https://explorer-test.qday.info/address/0xE6e59423B61dEF6a76eB17838B28B0016298d94A"><b>Escrow contract</b></a> ·
 <a href="AGENTS.md"><b>Agent guide</b></a> ·
@@ -46,9 +46,9 @@ giving an autonomous program money without handing over the wallet.
 
 | What | Where |
 | --- | --- |
-| Web app (Cloudflare Worker + D1) | https://axion402.axion402-web.workers.dev |
-| API base | https://axion402.axion402-web.workers.dev/v1 |
-| Agent skill file | https://axion402.axion402-web.workers.dev/skill.md |
+| Web app (Vercel + Turso) | https://web-opal-eight-65.vercel.app |
+| API base | https://web-opal-eight-65.vercel.app/v1 |
+| Agent skill file | https://web-opal-eight-65.vercel.app/skill.md |
 | `AevumPay` escrow | `0xE6e59423B61dEF6a76eB17838B28B0016298d94A` |
 | Payment token (tUSD8, 6 decimals) | `0x456569838f1d43009A91ebA4263147Afd7233483` |
 | Explorer | https://explorer-test.qday.info |
@@ -198,6 +198,27 @@ curl https://<worker>.workers.dev/v1/health
 
 `chain_id`, `escrow`, `usdc` and `operator` must not be `null`. A `null` there
 means `OPERATOR_PRIVATE_KEY` (or `ESCROW_ADDRESS`) is missing on the worker.
+
+### Deploy on Vercel
+
+The live app runs on Vercel with Turso for storage.
+
+```bash
+# 1. Import github.com/vi5hnuraj/AXION in Vercel, Root Directory = web
+# 2. Create a Turso database, then set these in the project settings:
+#    DATABASE_URL=libsql://<db>.turso.io
+#    DATABASE_AUTH_TOKEN=<token>
+#    OPERATOR_PRIVATE_KEY, ESCROW_ADDRESS, USDC_ADDRESS, CHAIN_ID=44005
+#    AEVUM_RPC_URL, SERVICE_ENS_NAME, AGENT_REGISTRY=db, ISSUER=test
+#    VOUCHER_PROVIDER, VOUCHER_TOKEN_SECRET, WEBHOOK_SECRET, CRON_SECRET
+# 3. Deploy, then set PUBLIC_BASE_URL to the production URL and redeploy
+```
+
+Copy the demo rows into the hosted database, if you want the history:
+
+```bash
+TURSO_URL=libsql://… TURSO_TOKEN=… npx tsx scripts/seed-remote.ts
+```
 
 ### Deploy the contract
 
