@@ -1,0 +1,42 @@
+# AXION — Axion402
+
+> Capped, refundable payments for AI agents in tUSD8 on QDay Aevum Testnet
+> (chain 44005). Built for Aevum Builder Challenge #1.
+
+AXION lets an AI agent buy a single-use test card or a voucher from its own
+crypto wallet, inside limits its owner sets. The server checks the limits before
+it signs an invoice. The AevumPay escrow contract checks the same caps on-chain,
+holds the money until delivery, then settles it or refunds the agent. Every
+decision stores a policy hash. Agent requests are signed by the agent wallet;
+there are no API keys.
+
+## Key links
+
+- Repository: https://github.com/vi5hnuraj/AXION
+- Demo video: https://youtu.be/XjxlOSDPKdA
+- Live app: https://axion402.axion402-web.workers.dev
+- Agent guide: https://github.com/vi5hnuraj/AXION/blob/main/AGENTS.md
+- Agent skill file: https://axion402.axion402-web.workers.dev/skill.md
+- Architecture: https://github.com/vi5hnuraj/AXION/blob/main/ARCHITECTURE.md
+- Submission notes: https://github.com/vi5hnuraj/AXION/blob/main/SUBMISSION.md
+- Escrow contract: https://explorer-test.qday.info/address/0xE6e59423B61dEF6a76eB17838B28B0016298d94A
+
+## Network
+
+- QDay Aevum Testnet, chain id 44005
+- RPC: https://rpc-test.qday.info
+- Explorer: https://explorer-test.qday.info
+- Faucet: https://faucet.qday.info/en
+- Payment token: tUSD8 at 0x456569838f1d43009A91ebA4263147Afd7233483 (6 decimals)
+- Escrow: AevumPay at 0xE6e59423B61dEF6a76eB17838B28B0016298d94A
+
+## What is real
+
+tUSD8 payment, escrow, settlement, refunds, per-order and daily caps, agent
+revoke, approvals, paid access receipts and webhook signatures.
+
+## What is simulated
+
+The card issuer returns a test card behind an adapter. Vouchers use a test code
+provider. Aevum has no card program and no name registry, so a real issuer is the
+one piece a production launch would replace.
