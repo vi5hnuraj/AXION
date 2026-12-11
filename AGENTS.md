@@ -1,10 +1,14 @@
 # axion402 on QDay Aevum — Agent Guide
 
-This repo is the Aevum port of axion402. An AI agent pays **tUSD8** into an escrow
-contract and gets a single-use test card, or a voucher reward. The owner's limits
-are checked by the server and again by the contract.
+AXION is a submission for **Aevum Builder Challenge #1**, chain **44005**.
+An AI agent pays **tUSD8** into an escrow contract and gets a single-use test
+card, or a voucher reward. The owner's limits are checked by the server and again
+by the contract.
 
-Deadline context: Aevum Builder Challenge #1, chain **44005**.
+- Repo: <https://github.com/vi5hnuraj/AXION>
+- Live app: <https://axion402.axion402-web.workers.dev>
+- Demo video: <https://youtu.be/XjxlOSDPKdA>
+- Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Quick orientation
 
