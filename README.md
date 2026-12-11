@@ -42,6 +42,21 @@ giving an autonomous program money without handing over the wallet.
 | A big order goes out by mistake | Orders above the approve-above amount wait for the owner's approver |
 | A compromised server spends too much | The contract repeats the caps on-chain and refuses the payment |
 
+### Why this is not another agent payment demo
+
+- **The limit is enforced twice.** The server refuses before it signs an invoice,
+  and the contract refuses again before it takes the money. The agent can raise
+  neither.
+- **Money waits for delivery.** tUSD8 sits in escrow until the card or voucher
+  exists. A failed delivery refunds on-chain.
+- **The agent can recover alone.** A 30-minute reclaim path needs no seller and
+  no support ticket.
+- **The audit trail is cryptographic.** Every verdict stores a policy hash, and
+  the pay, settle and refund transactions are public.
+- **The failure cases are tested.** 128 unit tests and 16 contract tests cover
+  caps, revoke, refunds, approvals, replay, webhooks and the SDK. Two reverted
+  payments on the explorer show the caps working.
+
 ## Live on Aevum
 
 | What | Where |
